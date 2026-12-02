@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Tech Advanced Computer Institute — Bhayandar West</title>
+<meta name="description" content="Future Tech Advanced Computer Institute, Bhayandar West, Mira Bhayandar. Computer courses since 2010 — basics, programming, Tally & accounting, hardware. Rated 4.9 by students.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.js"></script>
+<style>
+  :root{
+    --bg:#f4f6fb; --ink:#0f172a; --muted:#5b6b82; --line:#e2e8f0;
+    --indigo:#4f46e5; --violet:#7c3aed; --teal:#0d9488; --amber:#f59e0b;
+    --card:#ffffff; --radius:22px; --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  h1,h2,h3,.pf{font-family:Poppins,Inter,sans-serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+  /* Top bar */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:11px}
+  .logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;display:flex;align-items:center;justify-content:center;font-family:Poppins;font-weight:800;font-size:19px;flex:none}
+  .brand b{font-family:Poppins;font-size:16.5px;line-height:1.15;display:block}
+  .brand span{font-size:12px;color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-family:Poppins;font-weight:600;border-radius:999px;padding:12px 22px;font-size:15px;transition:transform .15s}
+  .btn:active{transform:scale(.97)}
+  .btn-wa{background:#22c55e;color:#fff}
+  .btn-primary{background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff}
+  .btn-ghost{background:#eef2ff;color:var(--indigo)}
+  .top-cta{padding:10px 18px;font-size:14px}
+
+  /* Bento grid */
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:22px 0 8px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .tile .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:#eef2ff;color:var(--indigo);margin-bottom:12px}
+  .span2{grid-column:span 2}.span4{grid-column:span 4}.row2{grid-row:span 2}
+  .hero-tile{background:linear-gradient(130deg,#312e81,#4f46e5 55%,#7c3aed);color:#fff;border:0}
+  .hero-tile h1{font-size:clamp(27px,5.4vw,44px);line-height:1.12;font-weight:800}
+  .hero-tile h1 .hl{color:#fbbf24}
+  .hero-tile p{color:#dbeafe;margin:12px 0 20px;font-size:16px;max-width:520px}
+  .hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .stat-num{font-family:Poppins;font-weight:800;font-size:clamp(30px,5vw,42px);line-height:1;color:var(--indigo)}
+  .stat-lbl{color:var(--muted);font-size:14px;margin-top:6px}
+  .stars{color:var(--amber);font-size:19px;letter-spacing:2px}
+  .tile h3{font-size:19px;margin-bottom:6px}
+  .tile p{color:var(--muted);font-size:14.5px}
+  .tile .icon{font-size:30px;margin-bottom:10px;display:block}
+  .course-tile{cursor:pointer;transition:transform .18s,border-color .18s}
+  .course-tile:hover{transform:translateY(-4px);border-color:var(--indigo)}
+  .course-tile .go{margin-top:10px;font-weight:600;color:var(--indigo);font-size:13.5px}
+  .photo-tile{padding:0;min-height:210px}
+  .photo-tile img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+  .photo-tile .cap{position:absolute;left:14px;bottom:14px;background:rgba(15,23,42,.82);color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600}
+  .dark-tile{background:#0f172a;color:#fff;border:0}
+  .dark-tile p{color:#94a3b8}
+  .dark-tile h3{color:#fff}
+
+  section{padding:34px 0 6px}
+  .sec-head{margin-bottom:16px}
+  .sec-head h2{font-size:clamp(23px,4vw,30px)}
+  .sec-head p{color:var(--muted);margin-top:4px}
+
+  /* Why list */
+  .why-list{display:grid;gap:10px}
+  .why-item{display:flex;gap:12px;align-items:flex-start;background:#f8fafc;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .why-item .n{width:30px;height:30px;flex:none;border-radius:9px;background:var(--indigo);color:#fff;font-family:Poppins;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .why-item b{display:block;font-size:15px}
+  .why-item span{color:var(--muted);font-size:13.5px}
+
+  /* Form */
+  .form-tile form{display:grid;gap:12px}
+  .field label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+  .field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:13px;font:inherit;font-size:15px;background:#fff}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--indigo);border-color:transparent}
+
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+  .faq-q{width:100%;background:none;border:0;text-align:left;font:inherit;font-weight:600;font-size:15.5px;padding:16px 18px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+  .faq-a{display:none;padding:0 18px 16px;color:var(--muted);font-size:14.5px}
+  .faq-item.open .faq-a{display:block}
+
+  footer{margin-top:38px;background:#0f172a;color:#cbd5e1;padding:30px 0 92px}
+  footer b{color:#fff;font-family:Poppins}
+  footer a{color:#a5b4fc}
+  .fab{position:fixed;right:16px;bottom:16px;z-index:60;width:58px;height:58px;border-radius:50%;background:#22c55e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:27px;box-shadow:0 12px 28px rgba(34,197,94,.45)}
+
+  .reveal{opacity:0;transform:translateY(22px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+
+  @media(max-width:820px){
+    .bento{grid-template-columns:repeat(2,1fr)}
+    .span4{grid-column:span 2}
+    .photo-tile{min-height:170px}
+  }
+  @media(max-width:430px){
+    .tile{padding:19px}
+    .top-cta{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <div class="logo">FT</div>
+      <div><b>Future Tech</b><span>Advanced Computer Institute · Bhayandar West</span></div>
+    </div>
+    <a class="btn btn-wa top-cta" href="https://wa.me/919022347099?text=Hello%2C%20I%20want%20course%20details%20at%20Future%20Tech%20Advanced%20Computer%20Institute" target="_blank" rel="noopener">WhatsApp Us</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- BENTO GRID -->
+  <div class="bento">
+    <div class="tile hero-tile span2 row2" data-hero>
+      <span class="tag" style="background:rgba(255,255,255,.16);color:#fff">Since 2010 · Mira Bhayandar</span>
+      <h1>Learn computers the <span class="hl">practical way</span>, right here in Bhayandar West.</h1>
+      <p>Future Tech Advanced Computer Institute has been training students since 2010 — from computer basics to programming, Tally &amp; accounting and hardware. Rated 4.9★ by its students.</p>
+      <div class="hero-cta">
+        <a class="btn btn-wa" href="#enquire">Enquire for Admission</a>
+        <a class="btn" style="background:#fff;color:#3730a3" href="#courses">See Courses ↓</a>
+      </div>
+    </div>
+
+    <div class="tile" data-hero>
+      <div class="stars">★★★★★</div>
+      <div class="stat-num"><span class="countup" data-target="4.9" data-decimals="1">0</span>★</div>
+      <div class="stat-lbl">Google rating from <b>373 reviews</b></div>
+    </div>
+
+    <div class="tile" data-hero>
+      <div class="stat-num"><span class="countup" data-target="15" data-suffix="+">0</span></div>
+      <div class="stat-lbl">Years of teaching — running since <b>2010</b></div>
+    </div>
+
+    <div class="tile photo-tile span2" data-hero>
+      <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=80" alt="Students learning computers in a classroom" loading="lazy">
+      <span class="cap">📍 60 Feet Road, Bhayandar West</span>
+    </div>
+
+    <div class="tile" data-hero>
+      <span class="icon">🖥️</span>
+      <h3>Practical Training</h3>
+      <p>Hands-on learning on computers — not just theory. Practice as you learn, step by step.</p>
+    </div>
+
+    <div class="tile" data-hero>
+      <span class="icon">🎓</span>
+      <h3>For Every Student</h3>
+      <p>School &amp; college students, job seekers and working professionals — courses for every level.</p>
+    </div>
+  </div>
+
+  <!-- COURSES -->
+  <section id="courses">
+    <div class="sec-head reveal">
+      <h2>Course Categories</h2>
+      <p>Tap any category to ask about it on WhatsApp. Fees and batch timings are confirmed on WhatsApp.</p>
+    </div>
+    <div class="bento" style="padding-top:0">
+      <div class="tile course-tile reveal" onclick="courseWa('Computer Basics')">
+        <span class="icon">⌨️</span>
+        <h3>Computer Basics</h3>
+        <p>Start from zero — computer fundamentals, typing, internet and everyday computer skills.</p>
+        <div class="go">Ask on WhatsApp →</div>
+      </div>
+      <div class="tile course-tile reveal" onclick="courseWa('Programming')">
+        <span class="icon">💻</span>
+        <h3>Programming</h3>
+        <p>Build your coding foundation with practical programming courses for students and beginners.</p>
+        <div class="go">Ask on WhatsApp →</div>
+      </div>
+      <div class="tile course-tile reveal" onclick="courseWa('Tally and Accounting')">
+        <span class="icon">🧾</span>
+        <h3>Tally &amp; Accounting</h3>
+        <p>Accounting with Tally — the skill every shop, office and business needs for daily accounts.</p>
+        <div class="go">Ask on WhatsApp →</div>
+      </div>
+      <div class="tile course-tile reveal" onclick="courseWa('Hardware and Networking')">
+        <span class="icon">🔧</span>
+        <h3>Hardware &amp; Networking</h3>
+        <p>How computers work inside — assembling, repairing and basic networking, taught practically.</p>
+        <div class="go">Ask on WhatsApp →</div>
+      </div>
+      <div class="tile course-tile reveal" onclick="courseWa('Office and Internet Skills')">
+        <span class="icon">🗂️</span>
+        <h3>Office &amp; Internet Skills</h3>
+        <p>Documents, spreadsheets, presentations, email and online work — the complete office toolkit.</p>
+        <div class="go">Ask on WhatsApp →</div>
+      </div>
+      <div class="tile course-tile reveal" onclick="courseWa('Design and DTP')">
+        <span class="icon">🎨</span>
+        <h3>Design &amp; DTP</h3>
+        <p>Design and desktop-publishing skills for creative and print work.</p>
+        <div class="go">Ask on WhatsApp →</div>
+      </div>
+      <div class="tile dark-tile reveal">
+        <span class="icon">❓</span>
+        <h3>Not sure which course?</h3>
+        <p>Tell us your goal — job, studies or business — and we will suggest the right course on WhatsApp.</p>
+        <div class="go" style="color:#a5b4fc">Chat with us →</div>
+      </div>
+      <div class="tile reveal">
+        <span class="icon">📜</span>
+        <h3>Registered Institute</h3>
+        <p>Future Tech is a Udyam-registered institute, training students in Mira Bhayandar since 2010.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY + FORM -->
+  <section id="enquire">
+    <div class="bento" style="padding-top:0">
+      <div class="tile span2 reveal">
+        <span class="tag">Why Future Tech</span>
+        <h3 style="font-size:22px;margin-bottom:14px">Why students choose us</h3>
+        <div class="why-list">
+          <div class="why-item"><div class="n">1</div><div><b>15+ years of experience</b><span>Teaching computers in Bhayandar since 2010.</span></div></div>
+          <div class="why-item"><div class="n">2</div><div><b>4.9★ rated by students</b><span>373 Google reviews from our students and parents.</span></div></div>
+          <div class="why-item"><div class="n">3</div><div><b>Practical, hands-on classes</b><span>Learn by doing on the computer, with personal attention.</span></div></div>
+          <div class="why-item"><div class="n">4</div><div><b>Easy to reach</b><span>On 60 Feet Road, Bhayandar West — walk in or message us anytime.</span></div></div>
+        </div>
+      </div>
+
+      <div class="tile form-tile span2 reveal">
+        <span class="tag">Admission Enquiry</span>
+        <h3 style="font-size:22px;margin-bottom:6px">Enquire in 30 seconds</h3>
+        <p style="margin-bottom:14px">Fill this and your enquiry opens directly in WhatsApp.</p>
+        <form onsubmit="return sendEnquiry(event)">
+          <div class="field"><label>Your name</label><input id="fName" required placeholder="e.g. Rahul Patil"></div>
+          <div class="field"><label>Mobile number</label><input id="fMobile" required inputmode="tel" placeholder="e.g. 98765 43210"></div>
+          <div class="field"><label>Course category</label>
+            <select id="fCourse">
+              <option>Computer Basics</option><option>Programming</option><option>Tally &amp; Accounting</option>
+              <option>Hardware &amp; Networking</option><option>Office &amp; Internet Skills</option><option>Design &amp; DTP</option><option>Not sure — guide me</option>
+            </select>
+          </div>
+          <div class="field"><label>Message (optional)</label><textarea id="fMsg" rows="2" placeholder="Any question?"></textarea></div>
+          <button class="btn btn-wa" type="submit" style="width:100%">Send Enquiry on WhatsApp →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + VISIT -->
+  <section>
+    <div class="bento" style="padding-top:0">
+      <div class="tile span2 reveal">
+        <span class="tag">FAQ</span>
+        <h3 style="font-size:22px;margin-bottom:14px">Common questions</h3>
+        <div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')">What courses can I join?<span>+</span></button><div class="faq-a">Computer basics, programming, Tally &amp; accounting, hardware &amp; networking, office &amp; internet skills and design/DTP categories. Tell us your goal on WhatsApp and we will guide you.</div></div>
+        <div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')">What are the fees and batch timings?<span>+</span></button><div class="faq-a">Fees and batch timings depend on the course — they are confirmed on WhatsApp. Message us and we will share the current details.</div></div>
+        <div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')">I have never used a computer. Can I join?<span>+</span></button><div class="faq-a">Yes — the Computer Basics category starts from zero and is made for complete beginners.</div></div>
+        <div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Where is the institute?<span>+</span></button><div class="faq-a">60 Feet Road, Bhayandar West, Mira Bhayandar, Thane district. Tap "Get Directions" below to open our location on Google Maps.</div></div>
+      </div>
+      <div class="tile dark-tile span2 reveal">
+        <span class="tag" style="background:rgba(255,255,255,.14);color:#fff">Visit Us</span>
+        <h3 style="font-size:22px">Future Tech Advanced Computer Institute</h3>
+        <p style="margin:8px 0 18px">60 Feet Road, Bhayandar West,<br>Mira Bhayandar, Thane — Maharashtra</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn" style="background:#fff;color:#0f172a" href="https://www.google.com/maps/search/?api=1&query=Future+Tech+Advanced+Computer+Institute+60+Feet+Road+Bhayandar+West" target="_blank" rel="noopener">📍 Get Directions</a>
+          <a class="btn btn-wa" href="tel:+919022347099">📞 Call 090223 47099</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <b>Future Tech Advanced Computer Institute</b><br>
+    60 Feet Road, Bhayandar West, Mira Bhayandar, Thane district · Since 2010<br>
+    📞 <a href="tel:+919022347099">090223 47099</a> · ✉️ <a href="mailto:futuretechaci@gmail.com">futuretechaci@gmail.com</a>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/919022347099?text=Hello%2C%20I%20want%20course%20details%20at%20Future%20Tech%20Advanced%20Computer%20Institute" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+
+<script>
+const WA = '919022347099';
+function courseWa(cat){
+  const msg = 'Hello, I want details about the ' + cat + ' course at Future Tech Advanced Computer Institute. Please share fees and batch timings.';
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+}
+function sendEnquiry(e){
+  e.preventDefault();
+  const name = document.getElementById('fName').value.trim();
+  const mobile = document.getElementById('fMobile').value.trim();
+  const course = document.getElementById('fCourse').value;
+  const extra = document.getElementById('fMsg').value.trim();
+  let msg = 'Hello, I am ' + name + '. I want admission details for the ' + course + ' course at Future Tech. My number is ' + mobile + '.';
+  if(extra) msg += ' ' + extra;
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+  return false;
+}
+
+/* CountUp */
+function countUp(el){
+  const target = parseFloat(el.dataset.target), dec = parseInt(el.dataset.decimals || 0), suf = el.dataset.suffix || '';
+  const dur = 1400, t0 = performance.now();
+  (function tick(t){
+    const p = Math.min((t - t0) / dur, 1), ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = (target * ease).toFixed(dec) + (p === 1 ? suf : '');
+    if(p < 1) requestAnimationFrame(tick);
+  })(t0);
+}
+const cio = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ countUp(e.target); cio.unobserve(e.target); } }), {threshold:.5});
+document.querySelectorAll('.countup').forEach(el => cio.observe(el));
+
+/* Scroll reveals — Motion library when available, IntersectionObserver fallback */
+if(window.Motion && Motion.inView){
+  Motion.inView('.reveal', el => { Motion.animate(el, {opacity:[0,1], y:[22,0]}, {duration:.6, easing:'ease-out'}); }, {amount:.15});
+} else {
+  const rio = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); rio.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => rio.observe(el));
+}
+
+/* Hero tiles entrance */
+if(window.Motion){
+  Motion.animate('[data-hero]', {opacity:[0,1], y:[26,0], scale:[.98,1]}, {duration:.65, delay: Motion.stagger ? Motion.stagger(.07) : 0, easing:'ease-out'});
+} else {
+  document.querySelectorAll('[data-hero]').forEach(el => { el.style.opacity = 1; });
+}
+</script>
+</body>
+</html>
